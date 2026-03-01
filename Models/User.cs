@@ -6,7 +6,7 @@ namespace Online_Course_Registration_System.Models
     public abstract class User
     {
         [Key]
-        public int Id { get; set; }
+        public int Id { get; set; }  // Primary key
 
         [Required(ErrorMessage = "Email is required")]
         [EmailAddress(ErrorMessage = "Invalid email format")]
