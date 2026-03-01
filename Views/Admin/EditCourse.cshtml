@@ -1,0 +1,58 @@
+@model CourseFormViewModel
+@{
+    ViewData["Title"] = "Edit Course";
+}
+
+<section class="auth-section">
+    <div class="auth-container glass-card" data-aos="fade-up" data-aos-duration="800" style="max-width: 600px;">
+        <div class="auth-header">
+            <h2><i class="fas fa-edit"></i> Edit Course</h2>
+            <p>Update course details</p>
+        </div>
+
+        <form asp-action="EditCourse" asp-controller="Admin" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="CourseId" />
+
+            <div asp-validation-summary="All" class="validation-summary"></div>
+
+            <div class="form-group">
+                <label asp-for="CourseCode"><i class="fas fa-hashtag"></i> Course Code</label>
+                <input asp-for="CourseCode" class="form-control" placeholder="e.g., CS101" />
+                <span asp-validation-for="CourseCode" class="field-validation"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="CourseName"><i class="fas fa-book"></i> Course Name</label>
+                <input asp-for="CourseName" class="form-control" placeholder="e.g., Introduction to Computer Science" />
+                <span asp-validation-for="CourseName" class="field-validation"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Description"><i class="fas fa-align-left"></i> Description</label>
+                <textarea asp-for="Description" class="form-control" rows="3" placeholder="Brief course description..."></textarea>
+                <span asp-validation-for="Description" class="field-validation"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Credits"><i class="fas fa-star"></i> Credits</label>
+                <select asp-for="Credits" class="form-control">
+                    @for (int c = 1; c <= 6; c++)
+                    {
+                        <option value="@c">@c Credits</option>
+                    }
+                </select>
+                <span asp-validation-for="Credits" class="field-validation"></span>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-glow">
+                    <i class="fas fa-save"></i> Update Course
+                </button>
+                <a href="/Admin/Dashboard" class="btn btn-outline-glow">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </a>
+            </div>
+        </form>
+    </div>
+</section>

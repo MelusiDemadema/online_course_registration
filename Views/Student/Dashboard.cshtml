@@ -1,0 +1,118 @@
+@model StudentDashboardViewModel
+@{
+    ViewData["Title"] = "Student Dashboard";
+}
+
+<section class="dashboard-section">
+    <div class="dashboard-header" data-aos="fade-down">
+        <div class="welcome-card glass-card">
+            <div class="welcome-info">
+                <h1><i class="fas fa-hand-sparkles"></i> Welcome, @Model.Student.FullName</h1>
+                <p class="welcome-details">
+                    <span><i class="fas fa-id-card"></i> @Model.Student.StudentId</span>
+                    <span><i class="fas fa-graduation-cap"></i> @Model.Student.Programme</span>
+                    <span><i class="fas fa-calendar"></i> Year @Model.Student.YearEnrolled</span>
+                </p>
+            </div>
+            <div class="welcome-stats">
+                <div class="mini-stat">
+                    <span class="mini-stat-number">@Model.Enrollments.Count</span>
+                    <span class="mini-stat-label">Enrolled</span>
+                </div>
+                <div class="mini-stat">
+                    <span class="mini-stat-number">@Model.RemainingSlots</span>
+                    <span class="mini-stat-label">Slots Left</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enrolled Courses -->
+    <div class="dashboard-grid">
+        <div class="dashboard-panel" data-aos="fade-right">
+            <h2 class="panel-title"><i class="fas fa-book-reader"></i> My Courses</h2>
+
+            @if (Model.Enrollments.Any())
+            {
+                <div class="course-list">
+                    @foreach (var enrollment in Model.Enrollments)
+                    {
+                        <div class="course-item glass-card-inner">
+                            <div class="course-item-info">
+                                <div class="course-badge">@enrollment.Course?.CourseCode</div>
+                                <div>
+                                    <h4>@enrollment.Course?.CourseName</h4>
+                                    <p class="course-meta">
+                                        <span><i class="fas fa-star"></i> @enrollment.Course?.Credits Credits</span>
+                                        <span><i class="fas fa-clock"></i> @enrollment.EnrollmentDate.ToString("MMM dd, yyyy")</span>
+                                    </p>
+                                </div>
+                            </div>
+                            <form asp-action="DropCourse" asp-controller="Student" method="post" class="inline-form">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="enrollmentId" value="@enrollment.EnrollmentId" />
+                                <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to drop this course?')">
+                                    <i class="fas fa-times"></i> Drop
+                                </button>
+                            </form>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="empty-state">
+                    <i class="fas fa-inbox"></i>
+                    <p>No courses enrolled yet. Browse available courses and start registering!</p>
+                </div>
+            }
+
+            <!-- Progress Bar -->
+            <div class="enrollment-progress">
+                <div class="progress-label">
+                    <span>Course Slots Used</span>
+                    <span>@Model.Enrollments.Count / 5</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: @(Model.Enrollments.Count * 20)%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Available Courses -->
+        <div class="dashboard-panel" data-aos="fade-left">
+            <h2 class="panel-title"><i class="fas fa-plus-circle"></i> Available Courses</h2>
+
+            @if (Model.RemainingSlots > 0)
+            {
+                <div class="available-courses-grid">
+                    @foreach (var course in Model.AvailableCourses)
+                    {
+                        <div class="available-course-card glass-card-inner">
+                            <div class="course-card-header">
+                                <span class="course-badge">@course.CourseCode</span>
+                                <span class="credit-badge"><i class="fas fa-star"></i> @course.Credits</span>
+                            </div>
+                            <h4>@course.CourseName</h4>
+                            <p class="course-desc">@course.Description</p>
+                            <form asp-action="RegisterCourse" asp-controller="Student" method="post">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="courseId" value="@course.CourseId" />
+                                <button type="submit" class="btn btn-glow btn-sm btn-full">
+                                    <i class="fas fa-plus"></i> Enroll
+                                </button>
+                            </form>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="empty-state warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <p>You've reached the maximum of 5 courses. Drop a course to enroll in a new one.</p>
+                </div>
+            }
+        </div>
+    </div>
+</section>
