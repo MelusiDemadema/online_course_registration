@@ -57,7 +57,8 @@ This project serves as a practical example of the four pillars of OOP:
 3. **Run**:
    - Open terminal in the project root.
    - Execute: `dotnet run`
-   - Open browser at: `http://localhost:5000` (or the port shown in terminal).
+   - Open browser at: `http://lo
+   - calhost:5000` (or the port shown in terminal).
 
 ### Default Test Credentials
 
